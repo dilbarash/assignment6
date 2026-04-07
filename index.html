@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html ng-app="registrationApp">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body { font-family: Arial; }
+        .container { width: 400px; margin: 50px auto; }
+        input, select { width: 100%; padding: 8px; margin: 5px 0; }
+        .error { color: red; font-size: 12px; }
+        button { padding: 10px; width: 100%; background: #28a745; color: white; border: none; }
+    </style>
+</head>
+<body ng-controller="RegisterController">
+
+<div class="container">
+    <h2>User Registration</h2>
+
+    <form name="regForm" ng-submit="submitForm()" novalidate>
+
+        <!-- Name -->
+        <label>Full Name</label>
+        <input type="text" name="name" ng-model="user.name" required>
+        <div class="error" ng-show="regForm.name.$touched && regForm.name.$invalid">
+            Name is required.
+        </div>
+
+        <!-- Email -->
+        <label>Email</label>
+        <input type="email" name="email" ng-model="user.email" required>
+        <div class="error" ng-show="regForm.email.$touched && regForm.email.$invalid">
+            Valid email is required.
+        </div>
+
+        <!-- Password -->
+        <label>Password</label>
+        <input type="password" name="password" ng-model="user.password" ng-minlength="6" required>
+        <div class="error" ng-show="regForm.password.$touched && regForm.password.$invalid">
+            Password must be at least 6 characters.
+        </div>
+
+        <!-- Confirm Password -->
+        <label>Confirm Password</label>
+        <input type="password" name="confirmPassword" ng-model="user.confirmPassword" required>
+        <div class="error" ng-show="user.password !== user.confirmPassword && regForm.confirmPassword.$touched">
+            Passwords do not match.
+        </div>
+
+        <!-- Gender -->
+        <label>Gender</label>
+        <select ng-model="user.gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+
+        <!-- Submit -->
+        <button type="submit" ng-disabled="regForm.$invalid || user.password !== user.confirmPassword">
+            Register
+        </button>
+
+    </form>
+
+    <!-- Success Message -->
+    <div ng-if="successMessage" style="color: green; margin-top: 10px;">
+        {{ successMessage }}
+    </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
